@@ -13,8 +13,9 @@ from __future__ import annotations
 
 import os
 import sys
+import time
 
-from PyQt6.QtCore import QObject, pyqtSignal
+from PyQt6.QtCore import QCoreApplication, QEventLoop, QObject, pyqtSignal
 from PyQt6.QtNetwork import QLocalServer, QLocalSocket
 
 #: Logical server name shared by all instances of the application.
@@ -39,17 +40,35 @@ def notify_running_instance(
     socket = QLocalSocket()
     socket.connectToServer(server_name)
     if not socket.waitForConnected(timeout_ms):
+        socket.abort()
         return False
     payload = message.encode("utf-8")
     if socket.write(payload) != len(payload):
         socket.abort()
         return False
     socket.flush()
-    # A small payload is often flushed synchronously; waitForBytesWritten() then
-    # returns False even though the data was delivered, so only use it to give
-    # queued bytes a chance to drain.
-    if socket.bytesToWrite() > 0:
+
+    # On Windows the write is asynchronous and only completes once the event
+    # loop runs (and a same-thread receiver has accepted the pipe). Pump events
+    # until every byte has been written or the timeout expires; blocking in
+    # waitForBytesWritten() would starve a receiver living in this thread.
+    app = QCoreApplication.instance()
+    if app is None:
         socket.waitForBytesWritten(timeout_ms)
+    else:
+        deadline = time.monotonic() + max(timeout_ms, 1) / 1000.0
+        while socket.bytesToWrite() > 0:
+            remaining_ms = int((deadline - time.monotonic()) * 1000)
+            if remaining_ms <= 0:
+                break
+            app.processEvents(
+                QEventLoop.ProcessEventsFlag.ExcludeUserInputEvents,
+                min(remaining_ms, 25),
+            )
+    if socket.bytesToWrite() > 0:
+        socket.abort()
+        return False
+
     socket.disconnectFromServer()
     if socket.state() != QLocalSocket.LocalSocketState.UnconnectedState:
         socket.waitForDisconnected(min(timeout_ms, 200))
