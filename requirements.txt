@@ -1,0 +1,8 @@
+# Runtime dependencies for GrayDesktopCat
+PyQt6>=6.6
+opencv-python-headless>=4.9
+numpy>=1.26
+Pillow>=10.1
+
+# Optional, for running the test suite:
+# pytest>=8.0

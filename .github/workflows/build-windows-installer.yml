@@ -1,0 +1,144 @@
+name: Build Windows Installer
+
+# Publishing a version tag such as v1.0.0 builds GrayDesktopCat_Setup.exe on a
+# real Windows runner and attaches it (plus its SHA-256 checksum) to a GitHub
+# Release.  Manual runs build the same installer and upload it as a workflow
+# artifact without creating a release.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-installer-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  QT_QPA_PLATFORM: offscreen
+
+jobs:
+  build-windows:
+    name: Build GrayDesktopCat_Setup.exe (Windows x64)
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (x64)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-build.txt
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-build.txt
+
+      - name: Determine application version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (python -c "from src.main import APP_VERSION; print(APP_VERSION)").Trim()
+          if (-not $version) { throw "Could not read APP_VERSION from src/main.py" }
+          Write-Host "APP_VERSION = $version"
+          if ($env:GITHUB_REF_TYPE -eq "tag") {
+            if ($env:GITHUB_REF_NAME -ne "v$version") {
+              throw "Tag '$env:GITHUB_REF_NAME' does not match APP_VERSION '$version'. Bump APP_VERSION in src/main.py, commit, then tag v$version."
+            }
+          }
+          "app_version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Run test suite
+        shell: pwsh
+        run: python -m pytest -q
+
+      - name: Build application with PyInstaller
+        shell: cmd
+        run: call scripts\build_windows.bat
+
+      - name: Smoke-test frozen application (--check)
+        shell: pwsh
+        run: |
+          $exe = "dist\GrayDesktopCat\GrayDesktopCat.exe"
+          if (-not (Test-Path -LiteralPath $exe)) { throw "Missing $exe" }
+          $process = Start-Process -FilePath (Resolve-Path $exe) -ArgumentList "--check" -Wait -PassThru
+          if ($process.ExitCode -ne 0) {
+            throw "Frozen GrayDesktopCat.exe --check failed with exit code $($process.ExitCode)"
+          }
+          Write-Host "Frozen application asset check passed."
+
+      - name: Install Inno Setup 7.1.1 (x64)
+        shell: pwsh
+        run: |
+          $url = "https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe"
+          $expectedSha256 = "8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0"
+          $installer = Join-Path $env:RUNNER_TEMP "innosetup-7.1.1-x64.exe"
+          $target = "C:\Tools\InnoSetup"
+          Write-Host "Downloading $url"
+          Invoke-WebRequest -Uri $url -OutFile $installer -UseBasicParsing
+          $actualSha256 = (Get-FileHash -Path $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actualSha256 -ne $expectedSha256) {
+            throw "Inno Setup download checksum mismatch: expected $expectedSha256, got $actualSha256"
+          }
+          $proc = Start-Process -FilePath $installer -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/SP-","/DIR=$target" -Wait -PassThru
+          if ($proc.ExitCode -ne 0) { throw "Inno Setup installer failed with exit code $($proc.ExitCode)" }
+          $iscc = Join-Path $target "ISCC.exe"
+          if (-not (Test-Path -LiteralPath $iscc)) {
+            $found = Get-ChildItem -Path $target -Filter "ISCC.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (-not $found) { throw "ISCC.exe was not found under $target" }
+            $iscc = $found.FullName
+          }
+          $innoHome = Split-Path -Parent $iscc
+          Write-Host "ISCC: $iscc"
+          "INNO_SETUP_HOME=$innoHome" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Build installer with Inno Setup
+        shell: pwsh
+        env:
+          APP_VERSION: ${{ steps.version.outputs.app_version }}
+        run: |
+          .\scripts\build_installer.ps1 -SkipAppBuild -Version $env:APP_VERSION
+
+      - name: Create SHA-256 checksum
+        shell: pwsh
+        run: |
+          $setup = "dist\installer\GrayDesktopCat_Setup.exe"
+          if (-not (Test-Path -LiteralPath $setup)) { throw "Missing $setup" }
+          $hash = (Get-FileHash -Path $setup -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  GrayDesktopCat_Setup.exe" | Set-Content -Path "dist\installer\GrayDesktopCat_Setup.exe.sha256" -Encoding ascii
+          Get-Content "dist\installer\GrayDesktopCat_Setup.exe.sha256"
+          Get-Item $setup | Format-List Name, Length
+
+      - name: Upload installer as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GrayDesktopCat_Setup
+          path: |
+            dist/installer/GrayDesktopCat_Setup.exe
+            dist/installer/GrayDesktopCat_Setup.exe.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release (version tags only)
+        if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: GrayDesktopCat ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/installer/GrayDesktopCat_Setup.exe
+            dist/installer/GrayDesktopCat_Setup.exe.sha256

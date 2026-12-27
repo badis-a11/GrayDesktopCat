@@ -1,0 +1,631 @@
+{
+  "manifest_version": 1,
+  "generated_by": "scripts/extract_sprites.py",
+  "generated_at": "2026-12-27T13:32:50+01:00",
+  "sheet": {
+    "path": "spritesheet.png",
+    "sha256": "8f08256dcd5da48a56d7e4aff22cf6e68d38a49e11e82333c7ec8d209fac9411",
+    "width": 1536,
+    "height": 1024
+  },
+  "canvas": {
+    "width": 240,
+    "height": 280,
+    "anchor": "bottom-center",
+    "baseline_y": 268
+  },
+  "matting": {
+    "method": "source alpha matte refined with OpenCV",
+    "alpha_gate": 8,
+    "component_threshold": 16,
+    "closing_kernel": 3,
+    "label_pills_removed": 6,
+    "opencv_version": "5.1.0"
+  },
+  "protected_canonical": [],
+  "animations": {
+    "walk_right": {
+      "animation": "walk_right",
+      "display_name": "Walk Right",
+      "fps": 10.0,
+      "loop": true,
+      "canonical_pattern": "walk_{index}.png",
+      "fallback_pattern": "fallback/walk_right/walk_{index}.png",
+      "canonical_missing": [
+        "walk_1.png",
+        "walk_2.png",
+        "walk_3.png",
+        "walk_4.png",
+        "walk_5.png",
+        "walk_6.png",
+        "walk_7.png",
+        "walk_8.png"
+      ],
+      "fallback_active": true,
+      "frames": [
+        {
+          "index": 1,
+          "path": "fallback/walk_right/walk_1.png",
+          "canonical": "walk_1.png",
+          "source": "fallback",
+          "sha256": "40a4de63c4e42b5469912ada9397ea13f0d2df5b128425d41b7596a5744da229",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            16,
+            58,
+            201,
+            156
+          ]
+        },
+        {
+          "index": 2,
+          "path": "fallback/walk_right/walk_2.png",
+          "canonical": "walk_2.png",
+          "source": "fallback",
+          "sha256": "a2e5c62d5a6efe40b18473052417c2e24652c524759df66b060035673ee4e2b8",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            223,
+            69,
+            163,
+            143
+          ]
+        },
+        {
+          "index": 3,
+          "path": "fallback/walk_right/walk_3.png",
+          "canonical": "walk_3.png",
+          "source": "fallback",
+          "sha256": "230d056a966720bb94a96a3988fdd73e2fa0726d870bee75cdf78b6e0451f03d",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            394,
+            68,
+            172,
+            146
+          ]
+        },
+        {
+          "index": 4,
+          "path": "fallback/walk_right/walk_4.png",
+          "canonical": "walk_4.png",
+          "source": "fallback",
+          "sha256": "1053ec1ccd9f206119894802680c314b853cdd4898fd2b7497c8e2afd9cab346",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            572,
+            71,
+            171,
+            143
+          ]
+        },
+        {
+          "index": 5,
+          "path": "fallback/walk_right/walk_5.png",
+          "canonical": "walk_5.png",
+          "source": "fallback",
+          "sha256": "45a8b10d6c835048674806b19cc689e412412c7d45ec91a9e668a73f49ce104d",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            800,
+            90,
+            170,
+            124
+          ]
+        },
+        {
+          "index": 6,
+          "path": "fallback/walk_right/walk_6.png",
+          "canonical": "walk_6.png",
+          "source": "fallback",
+          "sha256": "dd11aeb9db3b726f4cb72c8a4c7fc6e0582e00111ed56409e226e8546221cf42",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            979,
+            71,
+            161,
+            143
+          ]
+        },
+        {
+          "index": 7,
+          "path": "fallback/walk_right/walk_7.png",
+          "canonical": "walk_7.png",
+          "source": "fallback",
+          "sha256": "bf52c5e4813af49303ee31f4049d1029dd0b1f69fd515d5f24be3bccb1e248b7",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            1171,
+            82,
+            182,
+            132
+          ]
+        },
+        {
+          "index": 8,
+          "path": "fallback/walk_right/walk_8.png",
+          "canonical": "walk_8.png",
+          "source": "fallback",
+          "sha256": "99b0a2dc4d543b63dad71ff1f92c1154d2bb250ceed30404b7992027c530d1b0",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            1365,
+            80,
+            160,
+            132
+          ]
+        }
+      ],
+      "sources": {
+        "fallback": 8
+      }
+    },
+    "walk_left": {
+      "animation": "walk_left",
+      "display_name": "Walk Left",
+      "fps": 10.0,
+      "loop": true,
+      "canonical_pattern": "walk_left_{index}.png",
+      "fallback_pattern": "fallback/walk_left/walk_left_{index}.png",
+      "canonical_missing": [
+        "walk_left_1.png",
+        "walk_left_2.png",
+        "walk_left_3.png",
+        "walk_left_4.png",
+        "walk_left_5.png",
+        "walk_left_6.png",
+        "walk_left_7.png",
+        "walk_left_8.png"
+      ],
+      "fallback_active": true,
+      "frames": [
+        {
+          "index": 1,
+          "path": "fallback/walk_left/walk_left_1.png",
+          "canonical": "walk_left_1.png",
+          "source": "fallback",
+          "sha256": "1548ddd364edafa87ffa2dd02f73ed08aab65c32be2fbbe3d57ea16f38b092fa",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            18,
+            291,
+            190,
+            146
+          ]
+        },
+        {
+          "index": 2,
+          "path": "walk_left_2.png",
+          "canonical": "walk_left_2.png",
+          "source": "extracted",
+          "sha256": "c10650aeb7915a27a4ead7c53432e612af322d312b8feaf83483df467bea3fe1",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            218,
+            288,
+            173,
+            148
+          ]
+        },
+        {
+          "index": 3,
+          "path": "walk_left_3.png",
+          "canonical": "walk_left_3.png",
+          "source": "extracted",
+          "sha256": "155a6f63d7fd4430a0499a5c89c8838d1d9e9501608ea37ce089ca0feeee6d2a",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            408,
+            289,
+            170,
+            146
+          ]
+        },
+        {
+          "index": 4,
+          "path": "walk_left_4.png",
+          "canonical": "walk_left_4.png",
+          "source": "extracted",
+          "sha256": "31ead3c4af2c7372f1eb077c7fdfd43af68e326c8363f2a54f8bd7fe3bf5b57d",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            594,
+            308,
+            163,
+            129
+          ]
+        },
+        {
+          "index": 5,
+          "path": "walk_left_5.png",
+          "canonical": "walk_left_5.png",
+          "source": "extracted",
+          "sha256": "d89e6d21c95a6a2bc73014a82263fad7fbeefe89e0e614cd95cc8164df392081",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            798,
+            298,
+            174,
+            139
+          ]
+        },
+        {
+          "index": 6,
+          "path": "walk_left_6.png",
+          "canonical": "walk_left_6.png",
+          "source": "extracted",
+          "sha256": "54d817514a6053d0e326bea4d8d03e5bd349f2ed5505bc748d8f636dc0ac7adc",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            981,
+            282,
+            164,
+            155
+          ]
+        },
+        {
+          "index": 7,
+          "path": "walk_left_7.png",
+          "canonical": "walk_left_7.png",
+          "source": "extracted",
+          "sha256": "66ed006d1132b66fabeac212c56648be97c6ffea19c81ff0ab5a501362e2c9a4",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            1171,
+            294,
+            178,
+            143
+          ]
+        },
+        {
+          "index": 8,
+          "path": "walk_left_8.png",
+          "canonical": "walk_left_8.png",
+          "source": "extracted",
+          "sha256": "eceeee3e5710fce10fe7212c8925b0702c8c53d4c664a1b0311eb9d6f37f1ae2",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            1367,
+            293,
+            159,
+            144
+          ]
+        }
+      ],
+      "sources": {
+        "fallback": 1,
+        "extracted": 7
+      }
+    },
+    "idle": {
+      "animation": "idle",
+      "display_name": "Idle",
+      "fps": 3.0,
+      "loop": true,
+      "directory": "animations/idle",
+      "frames": [
+        {
+          "index": 1,
+          "path": "animations/idle/idle_1.png",
+          "source": "extracted",
+          "sha256": "9dc9848131aca11b1a3d3a7820643d48633714397068976d48c56fc3a0901d6a",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            33,
+            506,
+            103,
+            166
+          ]
+        },
+        {
+          "index": 2,
+          "path": "animations/idle/idle_2.png",
+          "source": "extracted",
+          "sha256": "e2a2c44341aa1db339f6c090ff9a72ce470f3527802feda0e494b56ef1df665d",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            169,
+            506,
+            102,
+            167
+          ]
+        },
+        {
+          "index": 3,
+          "path": "animations/idle/idle_3.png",
+          "source": "extracted",
+          "sha256": "48d05d4907e67804883465f16ae29319eb04bce7b4a83be026fb4cbd0ffe3052",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            303,
+            506,
+            99,
+            168
+          ]
+        },
+        {
+          "index": 4,
+          "path": "animations/idle/idle_4.png",
+          "source": "extracted",
+          "sha256": "3a6736daddcdbd8d03cd827fbb80fb9c89fb4fe417cd055893b0c88287d02b6f",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            436,
+            528,
+            103,
+            147
+          ]
+        },
+        {
+          "index": 5,
+          "path": "animations/idle/idle_5.png",
+          "source": "extracted",
+          "sha256": "263674829999fc7736e8cecda77df52ddb69554909d9a994c1bc3bd8cff324a7",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            585,
+            496,
+            121,
+            187
+          ]
+        }
+      ],
+      "sources": {
+        "extracted": 5
+      }
+    },
+    "sleep": {
+      "animation": "sleep",
+      "display_name": "Sleep",
+      "fps": 2.5,
+      "loop": true,
+      "directory": "animations/sleep",
+      "frames": [
+        {
+          "index": 1,
+          "path": "animations/sleep/sleep_1.png",
+          "source": "extracted",
+          "sha256": "5ba954c257a56ec1b3e700e320074b0caee69fb3cdad2441020819efa55c6133",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            794,
+            555,
+            171,
+            99
+          ]
+        },
+        {
+          "index": 2,
+          "path": "animations/sleep/sleep_2.png",
+          "source": "extracted",
+          "sha256": "1f3a77293122059064c56930be5d23de9086fcc120a62bc29004a34ef15b26bb",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            985,
+            561,
+            171,
+            91
+          ]
+        },
+        {
+          "index": 3,
+          "path": "animations/sleep/sleep_3.png",
+          "source": "extracted",
+          "sha256": "b1e2d2567d99b742c9a4e49a30948ca3fc58006e00a07dcf4e3797d727a8a296",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            1177,
+            568,
+            165,
+            82
+          ]
+        },
+        {
+          "index": 4,
+          "path": "animations/sleep/sleep_4.png",
+          "source": "extracted",
+          "sha256": "d6f5a2e88db1e6f4c8aad6586121563f5508d57dba98dcd8028dbb41b4422701",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            1363,
+            568,
+            163,
+            82
+          ]
+        }
+      ],
+      "sources": {
+        "extracted": 4
+      }
+    },
+    "jump": {
+      "animation": "jump",
+      "display_name": "Jump / Play",
+      "fps": 8.0,
+      "loop": false,
+      "directory": "animations/jump",
+      "frames": [
+        {
+          "index": 1,
+          "path": "animations/jump/jump_1.png",
+          "source": "extracted",
+          "sha256": "76448e838b2f2e5924d69e33fb998b1c469bfd3fd1b78b422bac3372f3838519",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            14,
+            741,
+            143,
+            249
+          ]
+        },
+        {
+          "index": 2,
+          "path": "animations/jump/jump_2.png",
+          "source": "extracted",
+          "sha256": "85d94ce3ef8c0c2f038bf8ad62cd6dc3f64b94809d0802e5276f4d980178715a",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            196,
+            748,
+            141,
+            198
+          ]
+        },
+        {
+          "index": 3,
+          "path": "animations/jump/jump_3.png",
+          "source": "extracted",
+          "sha256": "0071c73d610106e6ae881efca623c7c0944d270306fccb0c0d46fbba787044ab",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            333,
+            757,
+            167,
+            204
+          ]
+        },
+        {
+          "index": 4,
+          "path": "animations/jump/jump_4.png",
+          "source": "extracted",
+          "sha256": "6bd77b0339fcc1f6791fea568a8d2ce7d39934b01dfc64136a0681ac28f14ea0",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            496,
+            783,
+            167,
+            185
+          ]
+        },
+        {
+          "index": 5,
+          "path": "animations/jump/jump_5.png",
+          "source": "extracted",
+          "sha256": "d0a12b1dafef0cf0ee627028b61d372de678ba32197db6e4cd11188dc07db094",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            690,
+            827,
+            112,
+            146
+          ]
+        },
+        {
+          "index": 6,
+          "path": "animations/jump/jump_6.png",
+          "source": "extracted",
+          "sha256": "22ef9f5aae608e33b940e888386069d96f05df1b45eb5f07516dfe722079704c",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            830,
+            858,
+            129,
+            112
+          ]
+        }
+      ],
+      "sources": {
+        "extracted": 6
+      }
+    },
+    "sit_look_up": {
+      "animation": "sit_look_up",
+      "display_name": "Sit & Look Up",
+      "fps": 3.0,
+      "loop": true,
+      "directory": "animations/sit_look_up",
+      "frames": [
+        {
+          "index": 1,
+          "path": "animations/sit_look_up/sit_look_up_1.png",
+          "source": "extracted",
+          "sha256": "18855abf494a2b23f6892a007a5fd66670df6e356d856ef63544eba2c9ea85d9",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            984,
+            757,
+            116,
+            213
+          ]
+        },
+        {
+          "index": 2,
+          "path": "animations/sit_look_up/sit_look_up_2.png",
+          "source": "extracted",
+          "sha256": "2101c867fc7a3270dbce46e2a36b4e8bfbb43b91186cdb40c4844e5f470eb3a2",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            1124,
+            764,
+            115,
+            208
+          ]
+        },
+        {
+          "index": 3,
+          "path": "animations/sit_look_up/sit_look_up_3.png",
+          "source": "extracted",
+          "sha256": "e24ce7a2ce96f744e35034179d69bcaa041a3dc0e34854b51cbb7f330f2bc3eb",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            1267,
+            758,
+            105,
+            214
+          ]
+        },
+        {
+          "index": 4,
+          "path": "animations/sit_look_up/sit_look_up_4.png",
+          "source": "extracted",
+          "sha256": "e2d648e358b2fdc507e468efbc4453cdf636b60d80bf54f82b26a494b28711c5",
+          "width": 240,
+          "height": 280,
+          "sheet_bbox": [
+            1400,
+            775,
+            109,
+            198
+          ]
+        }
+      ],
+      "sources": {
+        "extracted": 4
+      }
+    }
+  }
+}

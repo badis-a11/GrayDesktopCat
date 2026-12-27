@@ -1,0 +1,20 @@
+{
+  "backup_type": "pre_extract",
+  "created_at": "2026-12-27T13:32:50+01:00",
+  "source_assets": "/home/badis/GrayDesktopCat/assets",
+  "note": "Verbatim backup taken automatically by scripts/extract_sprites.py before writing any output. Canonical walk frames (walk_1..8.png, walk_left_1..8.png) are never overwritten by the extractor.",
+  "files": [
+    {
+      "path": "assets/images/spritesheet.png",
+      "size": 2029272,
+      "sha256": "8f08256dcd5da48a56d7e4aff22cf6e68d38a49e11e82333c7ec8d209fac9411",
+      "canonical_walk_frame": false
+    },
+    {
+      "path": "assets/icons/cat.ico",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonical_walk_frame": false
+    }
+  ]
+}

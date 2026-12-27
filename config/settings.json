@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "pet": {
+    "scale": 1.0,
+    "always_on_top": true,
+    "position": null
+  },
+  "behavior": {
+    "auto_wander": true,
+    "walk_speed": 60,
+    "sleep_after_seconds": 45,
+    "fps_scale": 1.0
+  },
+  "ui": {
+    "show_tray_icon": true
+  }
+}
