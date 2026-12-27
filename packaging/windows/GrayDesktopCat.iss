@@ -37,6 +37,9 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher=GrayDesktopCat
+AppPublisherURL=https://github.com/badis-a11/GrayDesktopCat
+AppSupportURL=https://github.com/badis-a11/GrayDesktopCat/issues
+AppUpdatesURL=https://github.com/badis-a11/GrayDesktopCat/releases
 AppCopyright=Copyright (C) 2026 GrayDesktopCat
 VersionInfoVersion={#AppVersion}
 VersionInfoCompany=GrayDesktopCat
@@ -95,7 +98,7 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; WorkingDir: "
 Root: HKCU; Subkey: "{#RunSubKey}"; ValueType: string; ValueName: "{#RunValueName}"; ValueData: """{app}\{#AppExeName}"""; Tasks: autostart; Flags: uninsdeletevalue
 
 [Run]
-Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#AppName}}"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
 
 ; On upgrades, remove the previous PyInstaller payload before copying the new
 ; one so stale DLLs/plugins from an older build can never linger.

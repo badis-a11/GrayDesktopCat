@@ -49,10 +49,11 @@ if errorlevel 1 (
     exit /b 1
 )
 
-rem OpenCV and NumPy are only used by the extraction scripts and the optional
-rem source-level image validation; the app renders through Qt, so keep them out
-rem of the frozen bundle (saves ~100 MB installed).  --check still validates the
-rem manifest, hashes, frame paths and playback metadata in the frozen build.
+rem Bundle every Python dependency from requirements.txt so the installed app
+rem needs no separately installed Python runtime or packages.  PyInstaller's
+rem PyQt6 and NumPy hooks handle those packages; collect-all makes sure OpenCV
+rem and Pillow data files/modules are present as well (OpenCV powers the full
+rem frozen --check image validation).
 python -m PyInstaller ^
     --noconfirm ^
     --clean ^
@@ -64,9 +65,9 @@ python -m PyInstaller ^
     --paths "." ^
     --add-data "assets;assets" ^
     --add-data "config;config" ^
+    --collect-all cv2 ^
+    --collect-all PIL ^
     --exclude-module tkinter ^
-    --exclude-module cv2 ^
-    --exclude-module numpy ^
     src\main.py
 
 if errorlevel 1 (

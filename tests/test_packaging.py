@@ -280,8 +280,11 @@ def test_build_windows_bat_uses_pyinstaller_flags():
     assert '--icon "assets\\icons\\cat.ico"' in bat
     assert '--version-file "packaging\\windows\\version_info.txt"' in bat
     assert '--paths "."' in bat
-    assert "--exclude-module cv2" in bat
-    assert "--exclude-module numpy" in bat
+    # All third-party runtime dependencies are bundled, not excluded.
+    assert "--collect-all cv2" in bat
+    assert "--collect-all PIL" in bat
+    assert "--exclude-module cv2" not in bat
+    assert "--exclude-module numpy" not in bat
     assert "make_version_info.py" in bat
     assert "scripts\\extract_sprites.py" in bat
     assert "dist\\GrayDesktopCat\\GrayDesktopCat.exe" in bat
@@ -331,10 +334,13 @@ def test_github_actions_workflow_builds_and_publishes_on_tag():
 
     assert "push" in doc["on"] and doc["on"]["push"]["tags"] == ["v*"]
     assert "workflow_dispatch" in doc["on"]
-    assert doc["permissions"]["contents"] == "write"
+
+    # Least privilege: read by default, write only for the isolated release job.
+    assert doc["permissions"]["contents"] == "read"
 
     job = doc["jobs"]["build-windows"]
     assert job["runs-on"] == "windows-latest"
+    assert "permissions" not in job or job["permissions"]["contents"] == "read"
 
     steps = job["steps"]
     uses = [step.get("uses", "") for step in steps]
@@ -342,7 +348,8 @@ def test_github_actions_workflow_builds_and_publishes_on_tag():
     names = [step.get("name", "") for step in steps]
 
     # Real Windows runner with 64-bit Python and the full dependency set.
-    assert any(u.startswith("actions/checkout@") for u in uses)
+    checkout = next(step for step in steps if step.get("uses", "").startswith("actions/checkout@"))
+    assert checkout.get("with", {}).get("persist-credentials") == "false"
     assert any(u.startswith("actions/setup-python@") for u in uses)
     setup = next(step for step in steps if step.get("uses", "").startswith("actions/setup-python@"))
     assert setup["with"]["architecture"] == "x64"
@@ -362,25 +369,55 @@ def test_github_actions_workflow_builds_and_publishes_on_tag():
     assert "build_installer.ps1" in runs and "-SkipAppBuild" in runs
     assert "GrayDesktopCat_Setup.exe" in runs
 
-    # Installer + checksum uploaded as workflow artifact.
+    # The compiled installer is silently installed, --check is run, then uninstalled cleanly.
+    assert "/VERYSILENT" in runs and "Start Menu shortcut" in runs
+    assert "Uninstall left" in runs and "clean uninstall passed" in runs
+
+    # Installer + standard SHA256SUMS.txt uploaded as workflow artifact.
     upload = next(step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@"))
     assert upload["with"]["if-no-files-found"] == "error"
     assert "dist/installer/GrayDesktopCat_Setup.exe" in upload["with"]["path"]
-    assert "GrayDesktopCat_Setup.exe.sha256" in upload["with"]["path"]
-    assert "Get-FileHash" in runs and "SHA256" in runs
+    assert "dist/installer/SHA256SUMS.txt" in upload["with"]["path"]
+    assert "GrayDesktopCat_Setup.exe.sha256" not in upload["with"]["path"]
+    assert "Get-FileHash" in runs and "SHA256SUMS.txt" in runs
 
-    # GitHub Release job step, gated to version tags, attaching the installer and checksum.
-    release = next(step for step in steps if step.get("uses", "").startswith("softprops/action-gh-release@"))
-    assert "github.ref_type == 'tag'" in release["if"]
-    assert "startsWith(github.ref_name, 'v')" in release["if"]
+    # No step is allowed to write repository contents outside the release job.
+    assert not any(step.get("uses", "").startswith("softprops/action-gh-release@") for step in steps)
+
+    # Isolated GitHub Release job, gated to version tags, attaching the installer and SHA256SUMS.txt.
+    release_job = doc["jobs"]["publish-release"]
+    assert release_job["needs"] == "build-windows"
+    assert release_job["runs-on"] == "ubuntu-latest"
+    assert release_job["permissions"]["contents"] == "write"
+    assert "github.ref_type == 'tag'" in release_job["if"]
+    assert "startsWith(github.ref_name, 'v')" in release_job["if"]
+    release_steps = release_job["steps"]
+    assert all(step.get("name") for step in release_steps)
+    assert any(step.get("uses", "").startswith("actions/download-artifact@") for step in release_steps)
+    release_runs = "\n".join(step.get("run", "") for step in release_steps)
+    assert "sha256sum -c SHA256SUMS.txt" in release_runs
+    release = next(step for step in release_steps if step.get("uses", "").startswith("softprops/action-gh-release@"))
     assert "generate_release_notes" in release["with"]
     assert "fail_on_unmatched_files" in release["with"]
-    assert "dist/installer/GrayDesktopCat_Setup.exe" in release["with"]["files"]
-    assert "dist/installer/GrayDesktopCat_Setup.exe.sha256" in release["with"]["files"]
+    assert "release-assets/GrayDesktopCat_Setup.exe" in release["with"]["files"]
+    assert "release-assets/SHA256SUMS.txt" in release["with"]["files"]
 
-    # Every step has a readable name; the job has a bounded runtime.
+    # Every step has a readable name; both jobs have bounded runtimes.
     assert all(names)
     assert int(job["timeout-minutes"]) > 0
+    assert int(release_job["timeout-minutes"]) > 0
+
+
+def test_readme_has_professional_download_build_and_usage_sections():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for heading in ("## Download", "## Installation", "## Features", "## Usage", "## Building", "## Troubleshooting"):
+        assert heading in readme, heading
+    assert "https://github.com/badis-a11/GrayDesktopCat/releases" in readme
+    assert "GrayDesktopCat_Setup.exe" in readme and "SHA256SUMS.txt" in readme
+    assert "assets/images/previews/preview_all.gif" in readme
+    # No LICENSE file exists, so the README must not claim a license.
+    if not (ROOT / "LICENSE").exists():
+        assert "## License" not in readme and "MIT License" not in readme
 
 
 # =========================================================================== frozen configuration paths

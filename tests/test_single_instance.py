@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 import uuid
 
 import pytest
@@ -31,7 +32,7 @@ def _pump(app, condition, attempts: int = 50) -> bool:
         app.processEvents()
         if condition():
             return True
-        app.processEvents()
+        time.sleep(0.01)  # give the OS time to deliver pipe events
     return condition()
 
 

@@ -88,6 +88,14 @@ class SingleInstanceGuard(QObject):
         """Try to become the primary instance. Returns False when one already exists."""
         if self._server.isListening():
             return True
+        # Windows lets several servers share one pipe name, so listen() alone
+        # cannot detect a running instance: try to connect to it first.
+        probe = QLocalSocket()
+        probe.connectToServer(self.server_name)
+        if probe.waitForConnected(200):
+            probe.disconnectFromServer()
+            return False
+        probe.abort()
         if self._server.listen(self.server_name):
             self._restrict_socket_permissions()
             return True
@@ -115,10 +123,10 @@ class SingleInstanceGuard(QObject):
             socket = self._server.nextPendingConnection()
             if socket is None:
                 continue
-            if not socket.bytesAvailable() and not socket.waitForReadyRead(250):
-                socket.disconnectFromServer()
-                socket.deleteLater()
-                continue
+            # Read even if the wait reports failure: the sender may already
+            # have disconnected, and empty messages are ignored below.
+            if not socket.bytesAvailable():
+                socket.waitForReadyRead(250)
             message = bytes(socket.readAll()).decode("utf-8", "replace").strip()
             socket.disconnectFromServer()
             socket.deleteLater()
